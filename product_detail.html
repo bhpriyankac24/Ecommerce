@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - Shopping Mart{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Product Image -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="fas fa-box-open fa-8x text-muted mb-4"></i>
+                    <h4>{{ product.name }}</h4>
+                    <p class="text-muted">{{ product.category }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-6">
+            <h2>{{ product.name }}</h2>
+            <p class="lead">${{ "%.2f"|format(product.price) }}</p>
+            
+            <hr>
+            
+            <h5>Description</h5>
+            <p>{{ product.description }}</p>
+            
+            <hr>
+            
+            <div class="d-flex align-items-center mb-3">
+                <span class="me-2">Availability:</span>
+                {% if product.stock > 0 %}
+                    <span class="badge bg-success">In Stock ({{ product.stock }} available)</span>
+                {% else %}
+                    <span class="badge bg-danger">Out of Stock</span>
+                {% endif %}
+            </div>
+            
+            {% if product.stock > 0 %}
+            <div class="mt-4">
+                <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </a>
+            </div>
+            {% else %}
+            <div class="mt-4">
+                <button class="btn btn-secondary btn-lg" disabled>
+                    <i class="fas fa-shopping-cart"></i> Out of Stock
+                </button>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3>Related Products</h3>
+            <p class="text-muted">You might also like these products</p>
+        </div>
+        <!-- For simplicity, we'll just show a message here -->
+        <div class="col-12">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> In a full implementation, related products would be shown here based on category or other criteria.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

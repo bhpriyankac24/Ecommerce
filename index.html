@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Mart - Home{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="jumbotron bg-primary text-white rounded p-5 mb-4">
+                <h1 class="display-4">Welcome to Shopping Mart!</h1>
+                <p class="lead">Your one-stop destination for all your shopping needs. Discover amazing products at unbeatable prices.</p>
+                <hr class="my-4">
+                <p>Shop the latest trends and best deals today.</p>
+                <a class="btn btn-light btn-lg" href="{{ url_for('products') }}" role="button">Shop Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Categories -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="mb-4">Shop by Category</h2>
+        </div>
+        {% for category in categories[:4] %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <i class="fas fa-tags fa-3x mb-3 text-primary"></i>
+                    <h5 class="card-title">{{ category }}</h5>
+                    <a href="{{ url_for('products', category=category) }}" class="btn btn-outline-primary mt-2">View Products</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Featured Products -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">Featured Products</h2>
+        </div>
+        {% for product in products[:6] %}
+        <div class="col-md-4 mb-4">
+            <div class="card product-card h-100">
+                <div class="card-body d-flex flex-column">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-box-open fa-4x text-muted"></i>
+                    </div>
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description[:100] }}...</p>
+                    <div class="mt-auto">
+                        <p class="card-text"><strong>${{ "%.2f"|format(product.price) }}</strong></p>
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-success text-white text-center p-4">
+                <h3>Special Offers This Week!</h3>
+                <p>Up to 50% off on selected items. Limited time offer.</p>
+                <a href="{{ url_for('products') }}" class="btn btn-light">See Deals</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
